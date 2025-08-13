@@ -117,11 +117,11 @@ END;
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER trig_validate_course
-BEFORE INSERT OR UPDATE ON student_1
+BEFORE INSERT OR UPDATE ON student_data
 FOR EACH ROW EXECUTE FUNCTION fnt_validate_course();
 
 
-INSERT INTO student_1 (id, email, age, course, batch_no) 
+INSERT INTO student_data (id, email, age, course, batch_no) 
 VALUES (8, 'learner@institute.com', 24, 'Hotel Management', 'HM2025');
 
 select * from student_data
